@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book of Mormon Internal Geography Atlas</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">Internal textual model</p>
+          <h1>Book of Mormon Geography Atlas</h1>
+        </div>
+        <p class="model-note">
+          Places are arranged by relative textual relationships, not by an official real-world location.
+        </p>
+      </header>
+
+      <section class="controls" aria-label="Timeline controls">
+        <button class="icon-button icon-play" id="playButton" type="button" aria-label="Play timeline" title="Play timeline"></button>
+        <div class="year-readout">
+          <span id="yearLabel">600 BC</span>
+          <span id="bookLabel">1 Nephi</span>
+        </div>
+        <input id="yearSlider" class="year-slider" type="range" min="-600" max="421" step="1" value="-600" aria-label="Current year">
+        <label class="select-wrap">
+          <span>Window</span>
+          <select id="windowSelect">
+            <option value="3">Year</option>
+            <option value="12" selected>Decade</option>
+            <option value="55">Era</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="book-jumps" aria-label="Book timeline jumps">
+        <button type="button" data-year="-600">1 Nephi</button>
+        <button type="button" data-year="-570">2 Nephi-Jacob</button>
+        <button type="button" data-year="-124">Mosiah</button>
+        <button type="button" data-year="-74">Alma Wars</button>
+        <button type="button" data-year="-5">Helaman</button>
+        <button type="button" data-year="34">3 Nephi</button>
+        <button type="button" data-year="200">4 Nephi</button>
+        <button type="button" data-year="385">Mormon</button>
+      </section>
+
+      <section class="workspace">
+        <div class="map-panel">
+          <div class="map-toolbar">
+            <div class="layer-toggles" aria-label="Map layers">
+              <label><input id="citiesToggle" type="checkbox" checked> Cities</label>
+              <label><input id="warsToggle" type="checkbox" checked> Wars</label>
+              <label><input id="refsToggle" type="checkbox" checked> Scripture pins</label>
+            </div>
+            <div class="ownership-legend" aria-label="City ownership legend">
+              <span><i class="owner-nephite"></i>Nephite</span>
+              <span><i class="owner-lamanite"></i>Lamanite</span>
+              <span><i class="owner-ammonite"></i>Ammon</span>
+              <span><i class="owner-zoramite"></i>Zoramite</span>
+              <span><i class="owner-other"></i>Other</span>
+            </div>
+            <p id="hoverHint">Click a city, land, river, or reference dot.</p>
+          </div>
+          <canvas id="mapCanvas" width="1100" height="720" aria-label="Interactive Book of Mormon internal geography map"></canvas>
+          <div id="mapSelectionCard" class="map-selection-card" hidden></div>
+          <div class="timeline-rail" id="timelineRail" aria-label="Timeline events"></div>
+        </div>
+
+        <aside class="side-panel" aria-label="Timeline details">
+          <section class="info-section">
+            <h2>At This Point</h2>
+            <div id="eventList" class="event-list"></div>
+          </section>
+
+          <section class="info-section">
+            <h2>Selected Detail</h2>
+            <div id="selectionDetail" class="selection-detail">
+              <p>Select something on the map or in the event list.</p>
+            </div>
+          </section>
+
+          <section class="info-section">
+            <h2>Scripture References</h2>
+            <div id="referenceList" class="reference-list"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="referenceDialog">
+      <div class="dialog-head">
+        <h2 id="dialogTitle">Reference</h2>
+        <button class="icon-button icon-close" id="dialogClose" type="button" aria-label="Close reference" title="Close"></button>
+      </div>
+      <div id="dialogBody" class="dialog-body"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
